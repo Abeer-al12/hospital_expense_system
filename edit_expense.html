@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h3>✏️ Edit Expense</h3>
+
+<form method="POST">
+
+    <input class="form-control mb-2"
+           name="department"
+           value="{{ expense.department }}">
+
+    <input class="form-control mb-2"
+           name="vendor"
+           value="{{ expense.vendor }}">
+
+    <input class="form-control mb-2"
+           name="description"
+           value="{{ expense.description }}">
+
+    <input class="form-control mb-2"
+           name="amount"
+           value="{{ expense.amount }}">
+
+    <select class="form-control mb-3" name="status">
+
+        <option {% if expense.status == "Pending" %}selected{% endif %}>Pending</option>
+        <option {% if expense.status == "Paid" %}selected{% endif %}>Paid</option>
+        <option {% if expense.status == "Transfer" %}selected{% endif %}>Transfer</option>
+
+    </select>
+
+    <button class="btn btn-primary">
+        Update
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

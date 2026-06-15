@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Dashboard Overview</h2>
+
+<!-- STATS CARDS -->
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card stat-card border-start border-4 border-info">
+            <h6>Total Expenses</h6>
+            <h3>{{ total_amount }} OMR</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card border-start border-4 border-success">
+            <h6>Paid</h6>
+            <h3>{{ paid }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card border-start border-4 border-warning">
+            <h6>Pending</h6>
+            <h3>{{ pending }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card border-start border-4 border-danger">
+            <h6>Bank Transfer</h6>
+            <h3>{{ transfer }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- ⚠ Pending Requests Card (NEW) -->
+<div class="row g-3 mt-3">
+
+    <div class="col-md-3">
+        <div class="card stat-card border-start border-4 border-danger">
+
+            <h6>⚠ Pending Requests</h6>
+
+            <h2 style="color:#ED1C24">
+                {{ overdue }}
+            </h2>
+
+            <small class="text-muted">
+                Waiting approval or payment
+            </small>
+
+        </div>
+    </div>
+
+</div>
+
+<br>
+
+<!-- QUICK SUMMARY -->
+<div class="card p-4">
+
+    <h5>📌 Quick Summary</h5>
+
+    <p>Total financial transactions in the hospital expense system.</p>
+
+    <ul>
+        <li>✔ Paid expenses are completed transactions</li>
+        <li>⏳ Pending expenses require approval or payment</li>
+        <li>🏦 Transfer indicates bank processing</li>
+    </ul>
+
+</div>
+
+<br>
+
+<!-- CHART SECTION -->
+<div class="card p-4">
+
+    <h5>📊 Expenses Analytics</h5>
+
+    <canvas id="expenseChart" height="100"></canvas>
+
+</div>
+
+<!-- CHART SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('expenseChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Paid', 'Pending', 'Transfer'],
+        datasets: [{
+            label: 'Expenses Status',
+            data: [
+                {{ paid }},
+                {{ pending }},
+                {{ transfer }}
+            ],
+            backgroundColor: [
+                '#28a745',
+                '#ffc107',
+                '#00A79B'
+            ],
+            borderRadius: 10
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
